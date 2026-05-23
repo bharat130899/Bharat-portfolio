@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Pydisetti | Java Backend & AI Automation Engineer</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Portfolio of Bharat Pydisetti, a Java Backend Developer and AI & Automation Engineer specializing in Spring Boot, Spring WebFlux, Microservices, Agentic AI, and RAG architectures.">
+    <meta name="keywords" content="Java Developer, Spring Boot, Spring WebFlux, Backend Developer, Agentic AI, RAG, SonarQube automation, Hyderabad, Hyderabad Software Engineer, Bharat Pydisetti">
+    <meta name="author" content="Bharat Pydisetti">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Bharat Pydisetti | Portfolio">
+    <meta property="og:description" content="Java Backend Developer & AI Automation Engineer with 4+ years of enterprise experience. Check out my interactive GUI/CLI portfolio and AI Assistant.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/bharat130899/bharat-portfolio">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyan: {
+                            50: 'var(--color-primary-50)',
+                            100: 'var(--color-primary-100)',
+                            200: 'var(--color-primary-200)',
+                            300: 'var(--color-primary-300)',
+                            400: 'var(--color-primary-400)',
+                            500: 'var(--color-primary-500)',
+                            600: 'var(--color-primary-600)',
+                            700: 'var(--color-primary-700)',
+                            800: 'var(--color-primary-800)',
+                            900: 'var(--color-primary-900)',
+                            950: 'var(--color-primary-950)'
+                        },
+                        purple: {
+                            50: 'var(--color-secondary-50)',
+                            100: 'var(--color-secondary-100)',
+                            200: 'var(--color-secondary-200)',
+                            300: 'var(--color-secondary-300)',
+                            400: 'var(--color-secondary-400)',
+                            500: 'var(--color-secondary-500)',
+                            600: 'var(--color-secondary-600)',
+                            700: 'var(--color-secondary-700)',
+                            750: 'var(--color-secondary-700)', /* Handle edge-case utilities */
+                            800: 'var(--color-secondary-800)',
+                            900: 'var(--color-secondary-900)',
+                            950: 'var(--color-secondary-950)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-200 selection:bg-cyan-500/30 overflow-x-hidden">
+
+    <!-- Scanline Overlay for retro vibe -->
+    <div class="scanlines pointer-events-none fixed inset-0 z-50 opacity-5"></div>
+
+    <!-- 1. BOOT LOADER OVERLAY -->
+    <div id="boot-screen" class="fixed inset-0 bg-black z-50 flex flex-col justify-between p-6 sm:p-10 font-mono text-emerald-500 text-sm overflow-hidden transition-all duration-1000">
+        <!-- Scanline scanning animation -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.8)] animate-scan"></div>
+        
+        <!-- Header status data -->
+        <div class="max-w-6xl mx-auto w-full flex items-center justify-between border-b border-emerald-950 pb-3 text-xs opacity-70">
+            <div>SYSTEM ARCH: BP-MAINFRAME-V3</div>
+            <div class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span>SYS_LINK: ONLINE</span>
+            </div>
+        </div>
+
+        <!-- Central Grid: Left column (radar graphics) & Right column (logs feed) -->
+        <div class="max-w-6xl mx-auto w-full flex-grow grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-6 overflow-hidden">
+            <!-- Left Side: Radar biometric fingerprint scanner -->
+            <div class="md:col-span-4 flex flex-col items-center justify-center space-y-4">
+                <div class="relative w-40 h-40 flex items-center justify-center">
+                    <!-- Outer radar loop -->
+                    <div class="absolute inset-0 rounded-full border border-emerald-500/20 radar-spin-cw"></div>
+                    <!-- Middle dotted radar loop -->
+                    <div class="absolute inset-2 rounded-full border border-dashed border-emerald-450/40 radar-spin-ccw"></div>
+                    <!-- Center core with shield status -->
+                    <div class="absolute inset-6 rounded-full bg-slate-950/80 border border-emerald-400/50 flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.25)]">
+                        <i data-lucide="shield-check" class="w-10 h-10 text-emerald-400 animate-pulse"></i>
+                    </div>
+                    <!-- Glowing sweep line -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-emerald-500/10 to-transparent w-1/2 h-full origin-right radar-spin-cw"></div>
+                </div>
+                <div class="text-center">
+                    <div class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Biometric Challenge</div>
+                    <div class="text-[10px] text-slate-550 mt-1 uppercase" id="boot-scanner-status">WAITING_FOR_HANDSHAKE</div>
+                </div>
+            </div>
+
+            <!-- Right Side: Console terminal scrolling logs -->
+            <div class="md:col-span-8 flex flex-col h-[280px] sm:h-[350px] bg-slate-950/80 border border-emerald-950/60 p-4 rounded-2xl relative overflow-hidden">
+                <div class="flex-grow overflow-y-auto space-y-1.5 scrollbar-thin select-none" id="boot-terminal-log">
+                    <!-- Logs appended here dynamically -->
+                </div>
+                <div class="mt-2 border-t border-emerald-950/40 pt-2 flex items-center justify-between text-[11px] text-slate-500">
+                    <div class="flex items-center gap-1.5">
+                        <span class="animate-pulse text-emerald-500 font-bold">&gt;_</span>
+                        <span id="boot-terminal-typing">Initializing...</span>
+                    </div>
+                    <div id="boot-speed-rating">SYS_LOAD: 0.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls & Loading Bar -->
+        <div class="max-w-6xl mx-auto w-full space-y-4 border-t border-emerald-950/50 pt-4">
+            <!-- Loading Progress -->
+            <div class="space-y-1">
+                <div class="flex justify-between text-xs text-emerald-400 font-bold">
+                    <span id="boot-progress-label">CORE DIAGNOSTICS PING PROTOCOLS</span>
+                    <span id="boot-progress-percent">0%</span>
+                </div>
+                <!-- Monospace ASCII styled progress bar container -->
+                <div class="flex items-center gap-2">
+                    <div class="flex-grow bg-emerald-950/20 border border-emerald-900/30 h-5 rounded overflow-hidden flex font-mono text-xs select-none">
+                        <div id="boot-progress-bar-fill" class="h-full bg-emerald-500 text-slate-950 font-bold flex items-center justify-end pr-2 transition-all duration-100" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skip Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-[10px] text-slate-500">
+                    HINT: PRESS [ESC] OR CLICK BYPASS BUTTON TO QUICK-SKIP BOOT SEQUENCE
+                </div>
+                <button id="boot-bypass-btn" class="px-5 py-1.5 rounded border border-emerald-500/30 text-emerald-450 bg-emerald-950/20 hover:bg-emerald-500 hover:text-black font-bold text-xs uppercase tracking-wider transition-all duration-200 active:scale-95">
+                    Bypass Boot Sequence
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. FLOATING HUD CAPSULE NAVIGATION BAR -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl h-16 bg-slate-950/65 backdrop-blur-xl border border-slate-800/80 rounded-full z-40 px-6 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.6)] transition-all duration-300">
+        <div class="flex items-center gap-3">
+            <!-- Dynamic Icon representation -->
+            <div class="logo-box h-8 w-8 bg-gradient-to-br from-cyan-500 to-purple-600 rounded-full flex items-center justify-center font-bold text-white shadow-[0_0_15px_rgba(6,182,212,0.4)] shrink-0">
+                BP
+            </div>
+            <div>
+                <h1 class="text-xs sm:text-sm font-bold tracking-wider text-white font-space">BHARAT.SYSTEM</h1>
+                <div class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 bg-emerald-500 rounded-full animate-pulse shrink-0"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2 leading-none">
+                        <span id="current-time" class="text-[8px] sm:text-[9px] text-cyan-400 font-mono tracking-wider uppercase font-semibold">TIME: 00:00:00</span>
+                        <span class="hidden sm:inline text-slate-700 text-[9px] font-mono">|</span>
+                        <span id="uptime-counter" class="text-[8px] sm:text-[9px] text-emerald-400 font-mono tracking-wider uppercase">UPTIME: 00:00:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Switcher (GUI/CLI) -->
+        <div class="flex bg-slate-900/60 border border-slate-800/40 p-0.5 rounded-full">
+            <button id="gui-toggle" class="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-mono transition-all font-semibold active-tab-btn" onclick="switchView('dashboard')">
+                <i data-lucide="layout" class="w-3.5 h-3.5"></i>
+                <span>GUI</span>
+            </button>
+            <button id="cli-toggle" class="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs font-mono transition-all text-slate-500 hover:text-slate-300" onclick="switchView('terminal')">
+                <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+                <span>CLI</span>
+            </button>
+        </div>
+
+        <!-- Download Resume button -->
+        <button id="download-resume-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono bg-gradient-to-r from-cyan-500/10 to-purple-600/10 text-cyan-400 border border-cyan-500/20 hover:border-cyan-500/60 hover:bg-cyan-500/20 transition-all active:scale-95 duration-200">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline text-[10px] tracking-wider font-bold">RESUME</span>
+        </button>
+    </nav>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+
+        <!-- 3. GUI (DASHBOARD) VIEW -->
+        <div id="gui-view" class="animate-fade-in">
+            
+            <!-- BENTO GRID LAYOUT -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                
+                <!-- CARD 1: DEVELOPER IDENTITY (Spans 2 cols, 2 rows) -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-2 xl:col-span-2 row-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden glassmorphism flex flex-col justify-between group bento-card">
+                    <!-- Glowing gradient bubble -->
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br from-cyan-500/10 to-purple-600/10 rounded-full blur-3xl group-hover:scale-110 transition-transform duration-500"></div>
+                    
+                    <div class="space-y-6 z-10">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 rounded-full text-cyan-400 text-xs font-mono">
+                                v3.0.0 CORE_READY
+                            </span>
+                            <span class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-emerald-400 text-xs font-mono flex items-center gap-1">
+                                <span class="h-1.5 w-1.5 bg-emerald-400 rounded-full animate-ping"></span>
+                                ACTIVE_AGENT
+                            </span>
+                        </div>
+                        <div class="space-y-3">
+                            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white font-outfit leading-none">
+                                Hi, I'm <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-emerald-400 to-purple-400 filter drop-shadow-[0_2px_8px_rgba(6,182,212,0.15)]">
+                                    Bharat Pydisetti
+                                </span>
+                            </h2>
+                            <h3 class="text-base sm:text-lg text-slate-300 font-light flex flex-wrap items-center gap-x-2 font-space">
+                                <span>Java Backend Developer</span>
+                                <span class="text-slate-700 hidden sm:inline">|</span>
+                                <span>AI & Automation Engineer</span>
+                            </h3>
+                        </div>
+                        
+                        <p class="text-slate-400 leading-relaxed text-sm border-l-2 border-cyan-500 pl-4">
+                            Java Developer with 4+ years of experience designing and developing scalable enterprise applications using **Java, Spring Boot, and Spring WebFlux**. Specialized in building secure RESTful APIs, high-performance microservices, and AI-driven automation systems (Agentic AI, LLMs, and RAG).
+                        </p>
+                    </div>
+
+                    <!-- Contact details grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 z-10">
+                        <div class="flex items-center gap-3 bg-slate-950/40 border border-slate-800/80 p-3 rounded-2xl hover:border-slate-700 transition-all duration-300">
+                            <div class="p-2 bg-slate-900 rounded-xl text-cyan-400">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] text-slate-500 uppercase font-mono tracking-wider">Mobile Uplink</p>
+                                <p class="text-xs font-semibold text-slate-300 font-mono">+91 8500492542</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-slate-950/40 border border-slate-800/80 p-3 rounded-2xl hover:border-slate-700 transition-all duration-300">
+                            <div class="p-2 bg-slate-900 rounded-xl text-purple-400">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[9px] text-slate-500 uppercase font-mono tracking-wider">Neural Net</p>
+                                <p class="text-xs font-semibold text-slate-300 font-mono truncate">bharat130899@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-slate-950/40 border border-slate-800/80 p-3 rounded-2xl hover:border-slate-700 transition-all duration-300 sm:col-span-2">
+                            <div class="p-2 bg-slate-900 rounded-xl text-emerald-400">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <p class="text-[9px] text-slate-500 uppercase font-mono tracking-wider">Base Station</p>
+                                <p class="text-xs font-semibold text-slate-300">Hyderabad, Telangana, India</p>
+                            </div>
+                            <a href="https://github.com/bharat130899" target="_blank" class="p-2 bg-slate-900 hover:text-white hover:bg-slate-800 rounded-xl text-slate-400 transition-colors mr-1 flex items-center justify-center" title="GitHub Profile" onclick="playHapticSound(600, 'sine', 0.05)">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/bharat-pydisetti-47b196204" target="_blank" class="p-2 bg-slate-900 hover:text-white hover:bg-slate-800 rounded-xl text-slate-400 transition-colors flex items-center justify-center" title="LinkedIn Profile" onclick="playHapticSound(650, 'sine', 0.05)">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                    <rect width="4" height="12" x="2" y="9"/>
+                                    <circle cx="4" cy="4" r="2"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: LIVE CODE INSIGHT (Spans 2 cols, 1 row) -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-2 xl:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-5 font-mono text-[10px] sm:text-xs relative overflow-hidden glassmorphism flex flex-col justify-between bento-card">
+                    <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
+                        <div class="flex gap-1.5 overflow-x-auto pr-2 scrollbar-none">
+                            <button id="code-tab-btn-controller" class="px-2 py-0.5 border border-cyan-500 bg-cyan-500/10 text-white text-[8px] font-mono rounded font-bold transition-all shrink-0" onclick="selectCodeTab('controller')">IssueScannerController.java</button>
+                            <button id="code-tab-btn-rag" class="px-2 py-0.5 border border-slate-850 bg-slate-950/40 text-slate-500 hover:text-slate-350 text-[8px] font-mono rounded transition-all shrink-0" onclick="selectCodeTab('rag')">AgenticRAGService.java</button>
+                            <button id="code-tab-btn-verifier" class="px-2 py-0.5 border border-slate-850 bg-slate-950/40 text-slate-500 hover:text-slate-350 text-[8px] font-mono rounded transition-all shrink-0" onclick="selectCodeTab('verifier')">ASTVerifier.java</button>
+                        </div>
+                        <span class="text-slate-500 text-[8px] tracking-wider uppercase font-semibold hidden lg:inline" id="active-code-filename">IssueScannerController.java</span>
+                    </div>
+                    <div class="flex-grow overflow-y-auto max-h-[160px] scrollbar-thin">
+                        <pre class="text-slate-300 select-none"><code id="code-display-body" class="language-java"><span class="text-purple-400">@RestController</span>
+<span class="text-purple-400">@RequestMapping</span>(<span class="text-cyan-400">"/api/v1/scanner"</span>)
+<span class="text-emerald-400">public class</span> <span class="text-yellow-400">IssueScannerController</span> {
+
+    <span class="text-purple-400">@Autowired</span>
+    <span class="text-emerald-400">private</span> <span class="text-yellow-400">AgenticRAGService</span> <span class="text-slate-200">ragService</span>;
+
+    <span class="text-purple-400">@PostMapping</span>(<span class="text-cyan-400">"/webhook"</span>)
+    <span class="text-emerald-400">public</span> <span class="text-yellow-400">Mono</span>&lt;<span class="text-yellow-400">ResponseEntity</span>&lt;<span class="text-yellow-400">FixResult</span>&gt;&gt; <span class="text-slate-200">handleSonarViolation</span>(
+        <span class="text-purple-400">@RequestBody</span> <span class="text-yellow-400">Violation</span> <span class="text-slate-200">violation</span>
+    ) {
+        <span class="text-slate-550">// Trigger Agentic RAG Pipeline for code self-correction</span>
+        <span class="text-emerald-400">return</span> <span class="text-slate-200">ragService</span>.<span class="text-slate-200">resolveCodeViolation</span>(<span class="text-slate-200">violation</span>)
+            .<span class="text-slate-200">map</span>(<span class="text-slate-200">result</span> -&gt; <span class="text-yellow-400">ResponseEntity</span>.<span class="text-slate-200">ok</span>(<span class="text-slate-200">result</span>))
+            .<span class="text-slate-200">defaultIfEmpty</span>(<span class="text-yellow-400">ResponseEntity</span>.<span class="text-slate-250">noContent</span>().<span class="text-slate-200">build</span>());
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- CARD 3: DIAGNOSTICS SYSTEM CONSOLE (Spans 1 col, 1 row) -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 relative overflow-hidden glassmorphism flex flex-col justify-between group bento-card">
+                    <div class="absolute -bottom-10 -left-10 w-28 h-28 bg-emerald-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center justify-between text-slate-500 font-mono text-[9px] uppercase tracking-wider mb-2">
+                        <span>SYSTEM_METRICS</span>
+                        <span class="h-1.5 w-1.5 bg-emerald-500 rounded-full"></span>
+                    </div>
+                    
+                    <div class="space-y-3 my-auto">
+                        <div class="flex items-baseline justify-between border-b border-slate-850 pb-1.5">
+                            <span class="text-xs text-slate-400 font-mono">Core Experience:</span>
+                            <span class="text-lg font-bold text-white font-space group-hover:text-cyan-400 transition-colors">4+ Yrs</span>
+                        </div>
+                        <div class="flex items-baseline justify-between border-b border-slate-850 pb-1.5">
+                            <span class="text-xs text-slate-400 font-mono">Key Projects:</span>
+                            <span class="text-lg font-bold text-white font-space group-hover:text-purple-400 transition-colors">3 Deployed</span>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-slate-400 font-mono">SonarQube:</span>
+                            <span class="text-lg font-bold text-white font-space text-emerald-400">100% Pass</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4: CLOUD BADGES CHAMBER (Spans 1 col, 1 row) -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 relative overflow-hidden glassmorphism flex flex-col justify-between group bento-card bento-card-gold">
+                    <div class="absolute -bottom-10 -right-10 w-28 h-28 bg-yellow-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center justify-between text-slate-500 font-mono text-[9px] uppercase tracking-wider mb-2">
+                        <span>CLOUD_CHAMBER</span>
+                        <span class="h-1.5 w-1.5 bg-yellow-500 rounded-full"></span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center my-auto">
+                        <a href="https://www.linkedin.com/in/bharat-pydisetti-47b196204" target="_blank" class="p-1.5 bg-slate-950/60 border border-slate-850 rounded-xl hover:border-cyan-500/55 hover:bg-slate-950/85 transition-all block">
+                            <span class="text-[9px] text-cyan-400 font-mono block font-bold leading-none mb-1">AZ-900</span>
+                            <span class="text-[8px] text-slate-550 block uppercase">Azure</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/bharat-pydisetti-47b196204" target="_blank" class="p-1.5 bg-slate-950/60 border border-slate-850 rounded-xl hover:border-emerald-500/55 hover:bg-slate-950/85 transition-all block">
+                            <span class="text-[9px] text-emerald-400 font-mono block font-bold leading-none mb-1">GC-AI</span>
+                            <span class="text-[8px] text-slate-550 block uppercase">GCloud</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/bharat-pydisetti-47b196204" target="_blank" class="p-1.5 bg-slate-950/60 border border-slate-850 rounded-xl hover:border-yellow-500/55 hover:bg-slate-950/85 transition-all block">
+                            <span class="text-[9px] text-yellow-450 font-mono block font-bold leading-none mb-1">LEAD</span>
+                            <span class="text-[8px] text-slate-550 block uppercase">GenAI</span>
+                        </a>
+                    </div>
+
+                    <!-- Micro-viewport scrolling list of credentials -->
+                    <div class="mt-3 flex-grow overflow-y-auto max-h-[85px] space-y-1.5 pr-1 scrollbar-thin text-[10px] font-mono text-slate-400 select-none">
+                        <a href="https://www.linkedin.com/in/bharat-pydisetti-47b196204" target="_blank" class="block p-1 bg-slate-950/40 border border-slate-850 rounded hover:border-yellow-500/30 hover:bg-slate-950/80 transition-all flex items-center justify-between gap-1 group/badge">
+                            <span class="truncate font-medium text-slate-350">Google Cloud Gen AI Academy APAC</span>
+                            <i data-lucide="external-link" class="w-2.5 h-2.5 text-slate-550 group-hover/badge:text-yellow-500 shrink-0"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/bharat-pydisetti-47b196204" target="_blank" class="block p-1 bg-slate-950/40 border border-slate-850 rounded hover:border-yellow-500/30 hover:bg-slate-950/80 transition-all flex items-center justify-between gap-1 group/badge">
+                            <span class="truncate font-medium text-slate-350">Generative AI Leader Certification</span>
+                            <i data-lucide="external-link" class="w-2.5 h-2.5 text-slate-550 group-hover/badge:text-yellow-500 shrink-0"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/bharat-pydisetti-47b196204" target="_blank" class="block p-1 bg-slate-950/40 border border-slate-850 rounded hover:border-yellow-500/30 hover:bg-slate-950/80 transition-all flex items-center justify-between gap-1 group/badge">
+                            <span class="truncate font-medium text-slate-350">Microsoft Azure Fundamentals (AZ-900)</span>
+                            <i data-lucide="external-link" class="w-2.5 h-2.5 text-slate-550 group-hover/badge:text-yellow-500 shrink-0"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARD 5: NEURAL CAPACITIES (Spans 2 cols, 2 rows) -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-2 xl:col-span-2 row-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden glassmorphism flex flex-col justify-between bento-card">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2 mb-4 font-space">
+                            <i data-lucide="brain" class="text-cyan-500 w-5 h-5"></i>
+                            <span>Neural Capacities (Skills Matrix)</span>
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Category 1: Backend -->
+                            <div class="bg-slate-950/40 p-4 rounded-2xl border border-slate-850 space-y-3">
+                                <h4 class="text-xs font-bold text-white flex items-center gap-1.5 font-space border-b border-slate-800 pb-1">
+                                    <i data-lucide="server" class="text-cyan-400 w-3.5 h-3.5"></i>
+                                    <span>Backend Systems</span>
+                                </h4>
+                                <div class="space-y-2">
+                                    <div class="skill-meter">
+                                        <div class="flex justify-between text-[10px] font-mono mb-0.5">
+                                            <span class="text-slate-400">Java (SE/EE)</span>
+                                            <span class="text-cyan-400 font-bold">95%</span>
+                                        </div>
+                                        <div class="meter-bar bg-slate-900 h-1 rounded-full overflow-hidden">
+                                            <div class="meter-fill bg-cyan-500 h-full rounded-full" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-meter">
+                                        <div class="flex justify-between text-[10px] font-mono mb-0.5">
+                                            <span class="text-slate-400">Spring Boot</span>
+                                            <span class="text-cyan-400 font-bold">92%</span>
+                                        </div>
+                                        <div class="meter-bar bg-slate-900 h-1 rounded-full overflow-hidden">
+                                            <div class="meter-fill bg-cyan-500 h-full rounded-full" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-meter">
+                                        <div class="flex justify-between text-[10px] font-mono mb-0.5">
+                                            <span class="text-slate-400">Spring WebFlux</span>
+                                            <span class="text-cyan-400 font-bold">88%</span>
+                                        </div>
+                                        <div class="meter-bar bg-slate-900 h-1 rounded-full overflow-hidden">
+                                            <div class="meter-fill bg-cyan-500 h-full rounded-full" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category 2: AI & Databases -->
+                            <div class="bg-slate-950/40 p-4 rounded-2xl border border-slate-850 space-y-3">
+                                <h4 class="text-xs font-bold text-white flex items-center gap-1.5 font-space border-b border-slate-800 pb-1">
+                                    <i data-lucide="cpu" class="text-purple-400 w-3.5 h-3.5"></i>
+                                    <span>AI & Automation</span>
+                                </h4>
+                                <div class="space-y-2">
+                                    <div class="skill-meter">
+                                        <div class="flex justify-between text-[10px] font-mono mb-0.5">
+                                            <span class="text-slate-400">Agentic AI & RAG</span>
+                                            <span class="text-purple-450 font-bold">90%</span>
+                                        </div>
+                                        <div class="meter-bar bg-slate-900 h-1 rounded-full overflow-hidden">
+                                            <div class="meter-fill bg-purple-500 h-full rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-meter">
+                                        <div class="flex justify-between text-[10px] font-mono mb-0.5">
+                                            <span class="text-slate-400">LLM & Spring AI</span>
+                                            <span class="text-purple-455 font-bold">85%</span>
+                                        </div>
+                                        <div class="meter-bar bg-slate-900 h-1 rounded-full overflow-hidden">
+                                            <div class="meter-fill bg-purple-500 h-full rounded-full" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-meter">
+                                        <div class="flex justify-between text-[10px] font-mono mb-0.5">
+                                            <span class="text-slate-400">SonarQube & CI/CD</span>
+                                            <span class="text-purple-460 font-bold">90%</span>
+                                        </div>
+                                        <div class="meter-bar bg-slate-900 h-1 rounded-full overflow-hidden">
+                                            <div class="meter-fill bg-purple-500 h-full rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Chips -->
+                    <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-850">
+                        <span class="text-[9px] font-mono text-slate-500 uppercase tracking-wide mr-1 mt-0.5">Databases & Tools:</span>
+                        <span class="px-2 py-0.5 bg-slate-950 text-[10px] font-mono text-slate-400 border border-slate-800 rounded">PostgreSQL</span>
+                        <span class="px-2 py-0.5 bg-slate-950 text-[10px] font-mono text-slate-400 border border-slate-800 rounded">MySQL</span>
+                        <span class="px-2 py-0.5 bg-slate-950 text-[10px] font-mono text-slate-400 border border-slate-800 rounded">Oracle</span>
+                        <span class="px-2 py-0.5 bg-slate-950 text-[10px] font-mono text-slate-400 border border-slate-800 rounded">Jenkins</span>
+                        <span class="px-2 py-0.5 bg-slate-950 text-[10px] font-mono text-slate-400 border border-slate-800 rounded">Git</span>
+                    </div>
+                </div>
+
+                <!-- CARD 5B: AGENTIC AI / RAG WORKFLOW (Spans 2 cols, 2 rows) -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-2 xl:col-span-2 row-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden glassmorphism flex flex-col justify-between bento-card bento-card-cyan">
+                    <!-- Dynamic background glow -->
+                    <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-gradient-to-br from-cyan-500/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2 mb-4 font-space">
+                            <i data-lucide="network" class="text-cyan-400 w-5 h-5 animate-pulse"></i>
+                            <span>Agentic AI / RAG Pipeline Workflow</span>
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                            <!-- Left: Service Graph Visual (7 cols) -->
+                            <div class="sm:col-span-7 flex flex-col justify-around p-3 bg-slate-950/40 border border-slate-850 rounded-2xl relative min-h-[220px] overflow-hidden select-none">
+                                <!-- SVG Connections (U-shape orthogonal connection paths) -->
+                                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-30" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Row 1: Left to Right -->
+                                    <line x1="16" y1="25" x2="50" y2="25" stroke="var(--color-primary-400)" stroke-width="1.2"/>
+                                    <line x1="50" y1="25" x2="84" y2="25" stroke="var(--color-primary-400)" stroke-width="1.2"/>
+                                    
+                                    <!-- Down: Row 1 to Row 2 on Right -->
+                                    <line x1="84" y1="25" x2="84" y2="75" stroke="var(--color-primary-400)" stroke-width="1.2"/>
+                                    
+                                    <!-- Row 2: Right to Left -->
+                                    <line x1="84" y1="75" x2="50" y2="75" stroke="var(--color-primary-400)" stroke-width="1.2"/>
+                                    <line x1="50" y1="75" x2="16" y2="75" stroke="var(--color-primary-400)" stroke-width="1.2"/>
+                                    
+                                    <!-- Feedback Loop (AST failed self-correction): Up on Left -->
+                                    <line x1="16" y1="75" x2="16" y2="25" stroke="var(--color-secondary-400)" stroke-width="1" stroke-dasharray="2 2"/>
+                                </svg>
+                                
+                                <!-- Row 1 -->
+                                <div class="flex justify-between w-full relative z-10 gap-1">
+                                    <!-- Node 1: Input Prompt -->
+                                    <div id="node-prompt" class="p-1.5 rounded-xl bg-slate-950 border border-cyan-400/80 cursor-pointer hover:border-cyan-400 hover:scale-105 transition-all w-[31%] text-center shadow-lg" onclick="selectTopologyNode('prompt')">
+                                        <div class="text-[7.5px] font-mono font-bold text-white uppercase truncate">01. Prompt</div>
+                                        <div class="text-[5.5px] font-mono text-slate-500 truncate">Input Ingest</div>
+                                    </div>
+                                    <!-- Node 2: Embed & Chunk -->
+                                    <div id="node-embedding" class="p-1.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50 hover:scale-105 transition-all w-[31%] text-center shadow-lg" onclick="selectTopologyNode('embedding')">
+                                        <div class="text-[7.5px] font-mono font-bold text-white uppercase truncate">02. Embed</div>
+                                        <div class="text-[5.5px] font-mono text-slate-500 truncate">Chunk & Vector</div>
+                                    </div>
+                                    <!-- Node 3: Vector DB -->
+                                    <div id="node-vectordb" class="p-1.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50 hover:scale-105 transition-all w-[31%] text-center shadow-lg" onclick="selectTopologyNode('vectordb')">
+                                        <div class="text-[7.5px] font-mono font-bold text-white uppercase truncate">03. Vector DB</div>
+                                        <div class="text-[5.5px] font-mono text-slate-500 truncate">PGVector Query</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Row 2 -->
+                                <div class="flex justify-between w-full relative z-10 gap-1">
+                                    <!-- Node 6: AST Verification -->
+                                    <div id="node-verifier" class="p-1.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50 hover:scale-105 transition-all w-[31%] text-center shadow-lg" onclick="selectTopologyNode('verifier')">
+                                        <div class="text-[7.5px] font-mono font-bold text-white uppercase truncate">06. AST Check</div>
+                                        <div class="text-[5.5px] font-mono text-slate-500 truncate">Compiler Loop</div>
+                                    </div>
+                                    <!-- Node 5: LLM Client -->
+                                    <div id="node-llm" class="p-1.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50 hover:scale-105 transition-all w-[31%] text-center shadow-lg" onclick="selectTopologyNode('llm')">
+                                        <div class="text-[7.5px] font-mono font-bold text-white uppercase truncate">05. LLM Client</div>
+                                        <div class="text-[5.5px] font-mono text-slate-500 truncate">Vertex Inference</div>
+                                    </div>
+                                    <!-- Node 4: Prompt Builder -->
+                                    <div id="node-prompter" class="p-1.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50 hover:scale-105 transition-all w-[31%] text-center shadow-lg" onclick="selectTopologyNode('prompter')">
+                                        <div class="text-[7.5px] font-mono font-bold text-white uppercase truncate">04. Context</div>
+                                        <div class="text-[5.5px] font-mono text-slate-500 truncate">Prompt Builder</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Service Details Panel (5 cols) -->
+                            <div class="sm:col-span-5 flex flex-col justify-between p-3 bg-slate-950/65 border border-slate-850 rounded-2xl font-mono text-[9px] min-h-[220px]">
+                                <div>
+                                    <div class="text-[8px] text-slate-550 uppercase tracking-widest mb-1.5 border-b border-slate-850 pb-1 flex justify-between">
+                                        <span>Pipeline Stage</span>
+                                        <span class="text-cyan-400 font-bold" id="topo-node-status">STABLE</span>
+                                    </div>
+                                    
+                                    <div class="space-y-2 mt-2">
+                                        <div>
+                                            <span class="text-slate-550 block text-[7px] leading-tight">COMPONENT_ID:</span>
+                                            <span class="text-white font-bold text-[9px]" id="topo-node-id">ingestion-prompt</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-550 block text-[7px] leading-tight">STAGE / PROCESSOR:</span>
+                                            <span class="text-slate-350" id="topo-node-type">Input Parser API</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-550 block text-[7px] leading-tight">DATA_PROTOCOL:</span>
+                                            <span class="text-cyan-400 font-semibold" id="topo-node-auth">JSON Payload / AST Context</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-550 block text-[7px] leading-tight">VECTOR_INDEX:</span>
+                                            <span class="text-slate-350 text-[8px]" id="topo-node-db">N/A (Raw Prompt Ingest)</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-550 block text-[7px] leading-tight">METRIC_CAPACITY:</span>
+                                            <span class="text-slate-350 text-[8px]" id="topo-node-metric">1.2k tokens / UTF-8</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="pt-2 border-t border-slate-850/60 mt-2">
+                                    <div class="flex justify-between text-slate-500 mb-0.5">
+                                        <span>EST. LATENCY:</span>
+                                        <span class="text-white font-bold" id="topo-node-latency">12ms</span>
+                                    </div>
+                                    <div class="flex justify-between text-slate-500 mb-0.5">
+                                        <span>ACTIVE_PORT:</span>
+                                        <span class="text-cyan-400 font-bold" id="topo-node-port">8080 (REST)</span>
+                                    </div>
+                                    <div class="flex justify-between text-slate-500">
+                                        <span>PIPELINE_STATUS:</span>
+                                        <span class="text-emerald-400 font-bold font-mono" id="topo-node-flow-status">READY</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-[9px] font-mono text-slate-500 mt-2 flex justify-between items-center select-none pt-2 border-t border-slate-850/40">
+                        <span>TOPOLOGY: ACTIVE_PIPELINE</span>
+                        <span class="text-cyan-400 animate-pulse font-bold flex items-center gap-1">
+                            <span class="h-1.5 w-1.5 bg-cyan-400 rounded-full animate-ping"></span>
+                            SCANNER_FLOW_ACTIVE
+                        </span>
+                    </div>
+                </div>
+
+
+                <!-- CARD 6: INTERACTIVE SONARQUBE AI SCANNER (Spans 4 cols, 2 rows on large) -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-8 relative overflow-hidden glassmorphism flex flex-col justify-between bento-card">
+                    <div class="space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2 font-space">
+                                <i data-lucide="scan-eye" class="text-cyan-400 w-5 h-5"></i>
+                                <span>SonarQube AI Refactoring Agent</span>
+                            </h3>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-950/40 border border-cyan-500/20 rounded-full text-[9px] text-cyan-400 font-mono">
+                                <span class="h-1.5 w-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>AGENT ACTIVE // LISTENING TO SCAN ACTIONS</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            <!-- Left Controls -->
+                            <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                                <div class="space-y-3">
+                                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 font-mono">File Target Config</h4>
+                                    <!-- File Selection Buttons -->
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button id="sonar-file-auth" class="px-3 py-2 rounded-xl text-left border border-cyan-500 bg-cyan-500/10 text-white transition-all focus:outline-none" onclick="selectSonarFile('auth')">
+                                            <div class="text-[9px] text-cyan-400/80 font-bold uppercase font-mono">AuthService.java</div>
+                                            <div class="truncate text-[10px] text-slate-400">SQL Injection Vuln</div>
+                                        </button>
+                                        <button id="sonar-file-sched" class="px-3 py-2 rounded-xl text-left border border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700 transition-all focus:outline-none" onclick="selectSonarFile('sched')">
+                                            <div class="text-[9px] text-slate-500 font-bold uppercase font-mono">SchedulerService.java</div>
+                                            <div class="truncate text-[10px] text-slate-400">Blocking I/O Violation</div>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        Select a file. Bharat's Agentic AI pipeline will intercept the SonarQube violation, fetch local conventions, and apply a non-blocking reactive Java fix.
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between text-[9px] font-mono text-slate-500">
+                                        <span>DIAGNOSTIC_LOGGER</span>
+                                        <span id="sonar-status-badge" class="text-slate-400 font-bold">STATUS_IDLE</span>
+                                    </div>
+                                    <div id="sonar-log-screen" class="bg-black border border-slate-950 rounded-xl p-3.5 font-mono text-[10px] text-emerald-400 h-[140px] overflow-y-auto space-y-1.5 scrollbar-thin select-text">
+                                        <p class="text-slate-650">// Ready. Click "Execute AI Fix" to start...</p>
+                                    </div>
+                                </div>
+
+                                <button id="sonar-scan-btn" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-purple-600 text-white hover:opacity-95 shadow-[0_0_15px_rgba(6,182,212,0.2)] active:scale-[0.98] transition-all" onclick="runSonarScan()">
+                                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                                    <span>Execute AI Fix & Patch</span>
+                                </button>
+                            </div>
+
+                            <!-- Right Code Diff -->
+                            <div class="lg:col-span-7 bg-slate-950 border border-slate-850 rounded-2xl flex flex-col overflow-hidden min-h-[300px]">
+                                <div class="bg-slate-950/80 border-b border-slate-850 px-4 py-2 flex items-center justify-between text-[10px] font-mono text-slate-400 select-none">
+                                    <div class="flex items-center gap-2">
+                                        <span class="h-2 w-2 rounded-full bg-slate-800 border border-slate-700"></span>
+                                        <span id="sonar-diff-filename" class="text-slate-300 font-bold">AuthService.java</span>
+                                    </div>
+                                    <span class="text-purple-400 font-bold">DIFF_VIEW</span>
+                                </div>
+                                <div id="sonar-diff-content" class="flex-grow p-4 font-mono text-[11px] sm:text-xs overflow-x-auto text-slate-300 leading-relaxed bg-slate-950/40 scrollbar-thin max-h-[350px]">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 7: MISSION LOGS / TIMELINE (Spans 4 cols) -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-8 relative overflow-hidden glassmorphism flex flex-col justify-between bento-card">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2 font-space border-b border-slate-800 pb-3">
+                            <i data-lucide="git-branch" class="text-purple-505 w-5 h-5"></i>
+                            <span>Mission Logs (Experience & Projects)</span>
+                        </h3>
+
+                        <div class="relative border-l border-slate-800 pl-4 sm:pl-6 space-y-10 py-2">
+                            <!-- Accenture Role -->
+                            <div class="relative">
+                                <span class="absolute -left-[21px] sm:-left-[29px] top-1.5 h-3 w-3 bg-slate-900 border border-cyan-500 rounded-full flex items-center justify-center">
+                                    <span class="h-1 w-1 bg-cyan-400 rounded-full animate-ping"></span>
+                                </span>
+                                
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-bold text-white font-space">Software Prod and Plat Eng Analyst</h4>
+                                        <span class="text-xs text-slate-500 font-mono">Accenture</span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-cyan-400 bg-cyan-950/40 border border-cyan-500/20 px-2 py-0.5 rounded w-fit h-fit">
+                                        FEB 2022 – PRESENT
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                    <!-- Project 1 -->
+                                    <div class="bg-slate-950/40 border border-slate-850 p-4 rounded-2xl hover:border-slate-750 transition-all space-y-3">
+                                        <div class="flex flex-wrap justify-between items-center gap-1.5">
+                                            <h5 class="text-xs font-bold text-white font-space flex items-center gap-1">
+                                                <span class="h-1.5 w-1.5 bg-cyan-500 rounded-full"></span>
+                                                <span>Project 1: ALIP (Accenture Life Insurance Platform)</span>
+                                            </h5>
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                                            Designed Whole Life and Annuity customizations. Completed platform-wide dependencies upgrades and resolved critical functional gaps.
+                                        </p>
+                                        <div class="bg-purple-950/20 border border-purple-500/10 p-2.5 rounded-xl space-y-1">
+                                            <div class="flex items-center gap-1 text-purple-400 font-mono text-[9px] font-bold uppercase tracking-wider">
+                                                <i data-lucide="sparkles" class="w-3 h-3"></i>
+                                                <span>Agentic AI Automation Contributions</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-400 leading-relaxed">
+                                                Integrated SonarQube APIs into Jenkins pipelines. Developed a RAG-based LLM agent to analyze issues, fetch code conventions, and suggest fixes to engineers.
+                                            </p>
+                                        </div>
+                                        <div class="flex flex-wrap gap-1">
+                                            <span class="tech-tag text-[9px] font-mono text-cyan-400 bg-cyan-950/30 border border-cyan-500/10 px-1.5 py-0.5 rounded">Java</span>
+                                            <span class="tech-tag text-[9px] font-mono text-cyan-400 bg-cyan-950/30 border border-cyan-500/10 px-1.5 py-0.5 rounded">Spring Boot</span>
+                                            <span class="tech-tag text-[9px] font-mono text-cyan-400 bg-cyan-950/30 border border-cyan-500/10 px-1.5 py-0.5 rounded">Agentic AI</span>
+                                            <span class="tech-tag text-[9px] font-mono text-cyan-400 bg-cyan-950/30 border border-cyan-500/10 px-1.5 py-0.5 rounded">RAG</span>
+                                            <span class="tech-tag text-[9px] font-mono text-cyan-400 bg-cyan-950/30 border border-cyan-500/10 px-1.5 py-0.5 rounded">SonarQube</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Project 2 -->
+                                    <div class="bg-slate-950/40 border border-slate-850 p-4 rounded-2xl hover:border-slate-750 transition-all space-y-3">
+                                        <div class="flex flex-wrap justify-between items-center gap-1.5">
+                                            <h5 class="text-xs font-bold text-white font-space flex items-center gap-1">
+                                                <span class="h-1.5 w-1.5 bg-purple-550 rounded-full"></span>
+                                                <span>Project 2: Rise – Jira Integration (Bank of America)</span>
+                                            </h5>
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                                            Engineered high-performance REST APIs to integrate the RISE portal with JIRA risk management tools. Drafted extensive JUnit suites and performed refactoring to clear SonarQube rules.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 pt-4">
+                                            <span class="tech-tag text-[9px] font-mono text-purple-400 bg-purple-950/30 border border-purple-500/10 px-1.5 py-0.5 rounded">Spring Boot</span>
+                                            <span class="tech-tag text-[9px] font-mono text-purple-400 bg-purple-950/30 border border-purple-500/10 px-1.5 py-0.5 rounded">REST APIs</span>
+                                            <span class="tech-tag text-[9px] font-mono text-purple-400 bg-purple-950/30 border border-purple-500/10 px-1.5 py-0.5 rounded">Bitbucket</span>
+                                            <span class="tech-tag text-[9px] font-mono text-purple-400 bg-purple-950/30 border border-purple-500/10 px-1.5 py-0.5 rounded">JUnit</span>
+                                            <span class="tech-tag text-[9px] font-mono text-purple-400 bg-purple-950/30 border border-purple-500/10 px-1.5 py-0.5 rounded">SQL</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Case Study / Project 3 -->
+                            <div class="relative">
+                                <span class="absolute -left-[21px] sm:-left-[29px] top-1.5 h-3 w-3 bg-slate-900 border border-emerald-500 rounded-full flex items-center justify-center">
+                                    <span class="h-1 w-1 bg-emerald-450 rounded-full"></span>
+                                </span>
+                                
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-bold text-white font-space">Bringosphere</h4>
+                                        <span class="text-xs text-slate-500 font-mono">Case Study / Final Project</span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/20 px-2 py-0.5 rounded w-fit h-fit">
+                                        ACADEMY MODULE
+                                    </span>
+                                </div>
+
+                                <div class="bg-slate-950/40 border border-slate-850 p-4 rounded-2xl hover:border-slate-750 transition-all space-y-3">
+                                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                        Designed and developed a microservices-based social networking portal consisting of a JWT-authenticated User Service (`acc_userservice`), an Admin Service (`admin-service`), a shared Common Context library, and a React UI.
+                                    </p>
+                                    <ul class="text-xs text-slate-400 list-disc pl-5 space-y-1">
+                                        <li>**User Service**: Authored custom REST controllers with robust request payload validation hooks.</li>
+                                        <li>**Token Security**: Standardized JJWT credentials encryption with customized client scopes validation.</li>
+                                        <li>**Data Adapter**: Configured flexible JPA database schemas for MySQL and MS SQL Server profiles.</li>
+                                    </ul>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="tech-tag text-[9px] font-mono text-emerald-450 bg-emerald-950/30 border border-emerald-500/10 px-1.5 py-0.5 rounded">Spring Boot</span>
+                                        <span class="tech-tag text-[9px] font-mono text-emerald-450 bg-emerald-950/30 border border-emerald-500/10 px-1.5 py-0.5 rounded">Spring Data JPA</span>
+                                        <span class="tech-tag text-[9px] font-mono text-emerald-450 bg-emerald-950/30 border border-emerald-500/10 px-1.5 py-0.5 rounded">JJWT Security</span>
+                                        <span class="tech-tag text-[9px] font-mono text-emerald-450 bg-emerald-950/30 border border-emerald-500/10 px-1.5 py-0.5 rounded">MySQL / SQL Server</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 8: SYSTEM HONORS / ACHIEVEMENTS (Spans 2 cols, 1 row) -->
+                <div class="col-span-1 md:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-5 relative overflow-hidden glassmorphism flex flex-col justify-between group bento-card bento-card-gold">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-3 font-space">
+                        <i data-lucide="award" class="text-yellow-500 w-4.5 h-4.5"></i>
+                        <span>System Honors (Achievements)</span>
+                    </h3>
+                    <div class="space-y-3.5 my-auto">
+                        <div class="flex gap-3 items-start">
+                            <div class="p-1.5 bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 rounded-lg shrink-0 mt-0.5">
+                                <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <div class="space-y-0.5">
+                                <h4 class="text-xs font-bold text-white font-space">Accenture Ace Award</h4>
+                                <p class="text-[10px] text-slate-400">Awarded for outstanding individual code delivery and productivity.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="p-1.5 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-lg shrink-0 mt-0.5">
+                                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <div class="space-y-0.5">
+                                <h4 class="text-xs font-bold text-white font-space">Pinnacle Award (FY24Q2)</h4>
+                                <p class="text-[10px] text-slate-400">Best Software Product Team recognition for delivery excellence.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="p-1.5 bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-lg shrink-0 mt-0.5">
+                                <i data-lucide="binary" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <div class="space-y-0.5">
+                                <h4 class="text-xs font-bold text-white font-space">Great Quest Award</h4>
+                                <p class="text-[10px] text-slate-400">Scored top marks in Accenture's internal technical capabilities assessments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 9: EDUCATION CONSOLE (Spans 2 cols, 1 row) -->
+                <div class="col-span-1 md:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-5 relative overflow-hidden glassmorphism flex flex-col justify-between group bento-card">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-3 font-space">
+                        <i data-lucide="graduation-cap" class="text-cyan-400 w-4.5 h-4.5"></i>
+                        <span>Education Hub</span>
+                    </h3>
+                    <div class="space-y-4 my-auto">
+                        <div class="space-y-1">
+                            <h4 class="text-xs sm:text-sm font-bold text-white font-space">B.Tech – Electronics & Communication Engineering</h4>
+                            <p class="text-[10px] text-cyan-400 font-mono">Bharath University, Chennai | 2017 – 2021</p>
+                            <p class="text-[10px] text-slate-400">Completed undergraduate studies with solid foundation in computer networks, circuits, and telemetry systems.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 10: HUD SYSTEM CONTROL & LIVE LOGGER (Spans all cols) -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-8 relative overflow-hidden glassmorphism flex flex-col justify-between bento-card">
+                    <div class="absolute -top-24 -left-24 w-64 h-64 bg-gradient-to-br from-cyan-500/5 to-purple-600/5 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-gradient-to-br from-purple-600/5 to-cyan-500/5 rounded-full blur-3xl"></div>
+                    
+                    <div class="space-y-6 z-10 w-full">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2 font-space">
+                                <i data-lucide="sliders" class="text-cyan-400 w-5 h-5"></i>
+                                <span>HUD System Control Console & Operations Log</span>
+                            </h3>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-950/40 border border-cyan-500/20 rounded-full text-[9px] text-cyan-400 font-mono">
+                                <span class="h-1.5 w-1.5 bg-emerald-500 rounded-full animate-ping"></span>
+                                <span>DIAGNOSTIC STATUS: ONLINE</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            <!-- Left Controls -->
+                            <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                                <!-- Theme Selection -->
+                                <div class="space-y-3">
+                                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-550 font-mono flex items-center gap-1.5">
+                                        <i data-lucide="palette" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                        <span>Color Palette Theme Override</span>
+                                    </h4>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button id="theme-btn-default" class="px-3 py-2 rounded-xl text-left border border-cyan-500/30 bg-slate-950/40 hover:border-cyan-500/60 transition-all font-mono text-xs flex items-center justify-between group" onclick="setSystemTheme('default')">
+                                            <span class="text-slate-350 group-hover:text-white">Emerald // Gold</span>
+                                            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                                        </button>
+                                        <button id="theme-btn-cyberpunk" class="px-3 py-2 rounded-xl text-left border border-slate-850 bg-slate-950/40 hover:border-cyan-500/60 transition-all font-mono text-xs flex items-center justify-between group" onclick="setSystemTheme('cyberpunk')">
+                                            <span class="text-slate-350 group-hover:text-white">Neon // Cyber</span>
+                                            <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+                                        </button>
+                                        <button id="theme-btn-sapphire" class="px-3 py-2 rounded-xl text-left border border-slate-850 bg-slate-950/40 hover:border-cyan-500/60 transition-all font-mono text-xs flex items-center justify-between group" onclick="setSystemTheme('sapphire')">
+                                            <span class="text-slate-350 group-hover:text-white">Sapphire // Amethyst</span>
+                                            <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+                                        </button>
+                                        <button id="theme-btn-crimson" class="px-3 py-2 rounded-xl text-left border border-slate-850 bg-slate-950/40 hover:border-cyan-500/60 transition-all font-mono text-xs flex items-center justify-between group" onclick="setSystemTheme('crimson')">
+                                            <span class="text-slate-350 group-hover:text-white">Crimson // Amber</span>
+                                            <span class="h-2 w-2 rounded-full bg-red-500"></span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Adjustments: CRT Toggle & Reboot -->
+                                <div class="space-y-4">
+                                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-555 font-mono flex items-center gap-1.5">
+                                        <i data-lucide="settings-2" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                        <span>Display Adjustments</span>
+                                    </h4>
+                                    <!-- Scanlines Switch -->
+                                    <div class="flex items-center justify-between bg-slate-950/30 border border-slate-850 p-3 rounded-2xl">
+                                        <div class="flex items-center gap-2.5">
+                                            <i data-lucide="monitor" class="text-cyan-400 w-4 h-4"></i>
+                                            <div>
+                                                <div class="text-xs font-semibold text-slate-350">CRT Scanline Overlay</div>
+                                                <div class="text-[10px] text-slate-500">Retro CRT visual pattern overlay</div>
+                                            </div>
+                                        </div>
+                                        <button id="scanline-toggle-btn" class="w-10 h-6 bg-slate-800 rounded-full p-0.5 transition-colors focus:outline-none relative" onclick="toggleScanlines()">
+                                            <span id="scanline-toggle-dot" class="block w-5 h-5 bg-slate-400 rounded-full transition-transform"></span>
+                                        </button>
+                                    </div>
+
+                                    <!-- HUD Audio Switch -->
+                                    <div class="flex items-center justify-between bg-slate-950/30 border border-slate-850 p-3 rounded-2xl">
+                                        <div class="flex items-center gap-2.5">
+                                            <i data-lucide="volume-2" class="text-cyan-400 w-4 h-4"></i>
+                                            <div>
+                                                <div class="text-xs font-semibold text-slate-350">HUD Sound Effects</div>
+                                                <div class="text-[10px] text-slate-500">Enable synthesized feedback blips</div>
+                                            </div>
+                                        </div>
+                                        <button id="audio-toggle-btn" class="w-10 h-6 bg-slate-800 rounded-full p-0.5 transition-colors focus:outline-none relative" onclick="toggleSystemAudio()">
+                                            <span id="audio-toggle-dot" class="block w-5 h-5 bg-slate-400 rounded-full transition-transform translate-x-0"></span>
+                                        </button>
+                                    </div>
+
+                                    <!-- Reboot button -->
+                                    <button class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-red-500/30 bg-red-950/20 text-red-400 hover:bg-red-500 hover:text-black font-mono text-xs font-bold uppercase tracking-wider transition-all active:scale-[0.98]" onclick="rebootConsoleSystem()">
+                                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                        <span>Reboot Diagnostic System</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right Live Operations Log -->
+                            <div class="lg:col-span-7 bg-slate-950 border border-slate-850 rounded-2xl flex flex-col overflow-hidden min-h-[280px]">
+                                <div class="bg-slate-950/80 border-b border-slate-850 px-4 py-2 flex items-center justify-between text-[10px] font-mono text-slate-400 select-none">
+                                    <div class="flex items-center gap-2">
+                                        <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                        <span class="text-slate-300 font-bold">SYSTEM_OPERATIONS_LOGGER</span>
+                                    </div>
+                                    <span class="text-cyan-400 font-bold">LIVE FEED</span>
+                                </div>
+                                <div id="live-ops-log" class="flex-grow p-4 font-mono text-[10px] sm:text-xs overflow-y-auto text-slate-300 leading-relaxed bg-slate-950/40 scrollbar-thin h-[220px]">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 4. CLI (TERMINAL) VIEW -->
+        <div id="cli-view" class="hidden animate-fade-in space-y-6">
+            <div class="bg-black border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[550px]">
+                
+                <!-- Terminal Header Bar -->
+                <div class="bg-slate-950 border-b border-slate-900 px-4 py-3 flex items-center justify-between text-xs font-mono text-slate-500 select-none">
+                    <div class="flex items-center gap-2">
+                        <span class="h-2.5 w-2.5 rounded-full bg-red-500/50"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-yellow-500/50"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-green-500/50"></span>
+                    </div>
+                    <div>bharat@BP_SYSTEM: ~ (BASH)</div>
+                    <div class="flex items-center gap-1.5 text-cyan-500/70">
+                        <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                        <span>CLI_ACTIVE</span>
+                    </div>
+                </div>
+
+                <!-- Quick Command Tags -->
+                <div class="bg-slate-950/60 border-b border-slate-900/60 px-4 py-2 flex flex-wrap gap-2 items-center">
+                    <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider mr-1 select-none">Quick Commands:</span>
+                    <button class="cli-chip text-xs font-mono px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 hover:border-cyan-400/50 transition-colors" onclick="runCliCommand('whoami')">whoami</button>
+                    <button class="cli-chip text-xs font-mono px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 hover:border-cyan-400/50 transition-colors" onclick="runCliCommand('skills')">skills</button>
+                    <button class="cli-chip text-xs font-mono px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 hover:border-cyan-400/50 transition-colors" onclick="runCliCommand('projects')">projects</button>
+                    <button class="cli-chip text-xs font-mono px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 hover:border-cyan-400/50 transition-colors" onclick="runCliCommand('experience')">experience</button>
+                    <button class="cli-chip text-xs font-mono px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 hover:border-cyan-400/50 transition-colors" onclick="runCliCommand('contact')">contact</button>
+                    <button class="cli-chip text-xs font-mono px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-red-400/80 hover:border-red-400/50 transition-colors ml-auto animate-pulse" onclick="runCliCommand('clear')">clear</button>
+                </div>
+
+                <!-- Terminal Display Content -->
+                <div id="terminal-screen" class="flex-grow p-5 font-mono text-sm overflow-y-auto space-y-4 text-slate-300 scrollbar-thin select-text">
+                    <!-- Loaded dynamically in script.js -->
+                </div>
+
+                <!-- Terminal Input Form -->
+                <form id="terminal-form" class="bg-slate-950 border-t border-slate-900 px-5 py-3.5 flex items-center gap-2">
+                    <span class="text-green-500 font-bold font-mono select-none">bharat@BP_SYSTEM</span>
+                    <span class="text-purple-400 font-bold font-mono select-none">~</span>
+                    <span class="text-cyan-400 font-bold font-mono select-none">$</span>
+                    <input type="text" id="terminal-input" class="flex-grow bg-transparent border-none outline-none font-mono text-cyan-300 text-sm focus:ring-0 p-0" placeholder="Type command (e.g., 'help')..." autocomplete="off" spellcheck="false">
+                </form>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 5. INTERACTIVE FLOATING AI ASSISTANT (COPILOT) -->
+    <div id="ai-widget-container" class="fixed bottom-6 right-6 z-40 font-outfit">
+        
+        <!-- Blinking/Pulsing Bubble Trigger -->
+        <button id="ai-trigger" class="h-14 w-14 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-600 shadow-[0_4px_25px_rgba(6,182,212,0.4)] flex items-center justify-center text-white border border-white/10 hover:scale-105 active:scale-95 transition-all duration-300 relative group">
+            <span class="absolute -top-1 -right-1 h-3.5 w-3.5 bg-emerald-500 rounded-full border-2 border-slate-950 flex items-center justify-center">
+                <span class="h-1.5 w-1.5 bg-emerald-300 rounded-full animate-ping"></span>
+            </span>
+            <i data-lucide="message-square" class="w-6 h-6 group-hover:rotate-12 transition-transform"></i>
+        </button>
+
+        <!-- Expanded Chat Box -->
+        <div id="ai-chatbox" class="hidden absolute bottom-20 right-0 w-[340px] sm:w-[380px] bg-slate-900/95 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden glassmorphism max-h-[500px]">
+            
+            <!-- Chat Header -->
+            <div class="bg-gradient-to-r from-cyan-950 to-purple-950 px-4 py-3 flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center font-bold text-white text-sm shrink-0">
+                        AI
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white tracking-wide">Bharat's AI Copilot</h4>
+                        <div class="flex items-center gap-1">
+                            <span class="h-1.5 w-1.5 bg-emerald-500 rounded-full"></span>
+                            <span class="text-[9px] text-emerald-400 font-mono font-medium uppercase tracking-wider">Llama-Ready</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="ai-close" class="text-slate-400 hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10" aria-label="Close Chat">
+                    <!-- Modern close icon -->
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Messages Log -->
+            <div id="ai-messages" class="flex-grow p-4 space-y-4 overflow-y-auto max-h-[260px] text-sm text-slate-300 scrollbar-thin select-text">
+                <!-- Initial messages and replies -->
+            </div>
+
+            <!-- Preset Chip Query Suggestions -->
+            <div class="px-4 py-2 bg-slate-950/45 border-t border-slate-850 flex flex-wrap gap-1.5 select-none">
+                <button class="ai-chip text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors" onclick="askCopilot('Why should we hire Bharat?')">Why hire?</button>
+                <button class="ai-chip text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors" onclick="askCopilot('Tell me about the Agentic AI code tracker.')">Agentic AI project?</button>
+                <button class="ai-chip text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors" onclick="askCopilot('What is his backend stack?')">Backend stack?</button>
+                <button class="ai-chip text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors" onclick="askCopilot('Tell me about his experience at Accenture.')">Accenture?</button>
+                <button class="ai-chip text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors" onclick="askCopilot('What is the ALIP platform?')">ALIP Platform?</button>
+                <button class="ai-chip text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors" onclick="askCopilot('Verified Certifications')">Certifications?</button>
+                <button class="ai-chip text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors" onclick="askCopilot('Accenture system honors and awards')">Awards?</button>
+            </div>
+
+            <!-- Quick Text Input -->
+            <div class="bg-slate-950 px-3 py-2 border-t border-slate-850 flex items-center justify-between gap-2">
+                <input type="text" id="ai-input" class="bg-transparent border-none outline-none text-xs text-slate-200 placeholder-slate-500 w-full focus:ring-0 p-0" placeholder="Ask AI Copilot something..." autocomplete="off">
+                <button id="ai-send-btn" class="p-1.5 bg-gradient-to-tr from-cyan-500 to-purple-600 rounded-lg text-white hover:opacity-90 active:scale-95 transition-all">
+                    <i data-lucide="send" class="w-3 h-3"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950/80 backdrop-blur-md pt-8 pb-8 text-center text-xs font-mono text-slate-650">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>System Architecture & Core Services by Bharat Pydisetti &copy; <span id="footer-year">2026</span></p>
+            <p class="opacity-35">Built with HTML5 &bull; Vanilla CSS3 &bull; ES6 JavaScript &bull; Lucide Icons &bull; Bento Dashboard Grid Layout</p>
+        </div>
+    </footer>
+
+    <!-- Main JS Code -->
+    <script src="script.js"></script>
+</body>
+</html>
